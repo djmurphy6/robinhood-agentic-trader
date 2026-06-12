@@ -21,6 +21,7 @@ Build an agentic trading tool for Robinhood's Trading MCP where deterministic co
 - `scan` runs once; `watch` runs the same dry-run scanner repeatedly using `runtime.intervalSeconds`.
 - Risk policy blocks anything outside v1 scope and only creates dry-run order drafts.
 - Gemini research can be enabled with `--research`; mock research can be tested with `--mock-research`.
+- `.env.example` documents the `GEMINI_API_KEY` variable; `.env` is gitignored for local secrets.
 - Gemini responses are validated as structured JSON and can only support, flag for review, or reject deterministic candidates.
 - Audit logging writes JSONL records to `audit/events.jsonl`.
 - Mock data and mock research providers support local runs without Robinhood MCP or Gemini API calls.

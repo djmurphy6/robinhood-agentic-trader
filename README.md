@@ -49,7 +49,8 @@ Important v1 settings:
 Set your API key in the environment:
 
 ```bash
-export GEMINI_API_KEY="..."
+cp .env.example .env
+# edit .env and set GEMINI_API_KEY
 npm run scan -- --mock --research
 ```
 
