@@ -42,7 +42,8 @@ Important v1 settings:
 - `strategy.candidateNotionalUsd` is capped by `risk.maxDryRunNotionalUsd`.
 - `universe.symbols` is the explicit watchlist scanned by the deterministic strategy.
 - `research.enabled` is false by default. Use `--research` to turn it on for a run.
-- `research.model` defaults to `gemini-2.5-pro`.
+- `research.models.worker` defaults to `gemini-2.5-flash` for cheap screening.
+- `research.models.brain` defaults to `gemini-2.5-pro` for deeper critique.
 
 ## Gemini Research Layer
 
@@ -60,7 +61,12 @@ The Gemini layer receives only deterministic candidate data and returns structur
 - `needs_review`: the candidate is blocked from draft status and marked for review.
 - `reject`: the candidate is blocked from draft status.
 
-Gemini cannot create trades, size positions, bypass risk policy, or place orders. It is an advisory research/veto layer, not an execution engine.
+The research layer is two-stage:
+
+- `worker`: cost-efficient triage over up to `research.candidateLimit` deterministic candidates.
+- `brain`: deeper review over up to `research.brainCandidateLimit` candidates that survived the worker screen.
+
+Gemini cannot create trades, size positions, bypass risk policy, or place orders. It is an advisory research/veto layer, not an execution engine. All math, candidate generation, risk limits, and draft order construction stay deterministic.
 
 ## Live MCP Boundary
 

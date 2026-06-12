@@ -17,12 +17,14 @@ Build an agentic trading tool for Robinhood's Trading MCP where deterministic co
 - Node/TypeScript CLI scaffolded.
 - TypeScript is configured for Node runtime types and ES module execution.
 - `config.example.json` defines dry-run mode, watchlist symbols, risk limits, strategy thresholds, and optional Gemini research settings.
+- Gemini research has two configured roles: `worker` for cheap screening (`gemini-2.5-flash`) and `brain` for deeper review (`gemini-2.5-pro`).
 - The scanner evaluates a deterministic momentum/pullback rule over quotes and historical bars.
 - `scan` runs once; `watch` runs the same dry-run scanner repeatedly using `runtime.intervalSeconds`.
 - Risk policy blocks anything outside v1 scope and only creates dry-run order drafts.
 - Gemini research can be enabled with `--research`; mock research can be tested with `--mock-research`.
 - `.env.example` documents the `GEMINI_API_KEY` variable; `.env` is gitignored for local secrets.
 - Gemini responses are validated as structured JSON and can only support, flag for review, or reject deterministic candidates.
+- Worker assessments are merged deterministically with brain assessments; no AI response can create a candidate or change position sizing.
 - Audit logging writes JSONL records to `audit/events.jsonl`.
 - Mock data and mock research providers support local runs without Robinhood MCP or Gemini API calls.
 - Live MCP provider is intentionally a stub until a host integration is chosen.
@@ -43,6 +45,7 @@ Build an agentic trading tool for Robinhood's Trading MCP where deterministic co
 - V1 does not infer account numbers.
 - Gemini cannot create trades, size positions, bypass deterministic risk, or place orders.
 - Gemini `needs_review` and `reject` verdicts remove dry-run order drafts; `support` does not override risk policy.
+- All scoring, candidate sizing, order-draft construction, and risk math remain deterministic code paths.
 - V1 is designed so strategy, risk, review, execution, and audit are separate modules.
 
 ## Next Steps
