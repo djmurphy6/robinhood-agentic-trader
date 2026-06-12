@@ -1,0 +1,43 @@
+{
+  "mode": "dry_run",
+  "mcpServerName": "user-https://agent.robinhood.com/mcp/trading",
+  "account": {
+    "accountNumber": null
+  },
+  "runtime": {
+    "intervalSeconds": 300
+  },
+  "universe": {
+    "symbols": ["VOO", "QQQ", "AAPL", "MSFT", "NVDA"]
+  },
+  "risk": {
+    "maxDryRunNotionalUsd": 20,
+    "maxSymbolAllocationPct": 25,
+    "allowFractional": true,
+    "allowExtendedHours": false,
+    "allowShorts": false,
+    "allowOptions": false,
+    "allowedOrderTypes": ["market", "limit"]
+  },
+  "strategy": {
+    "name": "watchlist_momentum_pullback",
+    "lookbackDays": 20,
+    "minDropFromRecentHighPct": 3,
+    "maxDropFromRecentHighPct": 15,
+    "minAboveRecentLowPct": 2,
+    "candidateNotionalUsd": 5
+  },
+  "research": {
+    "enabled": false,
+    "provider": "gemini",
+    "model": "gemini-2.5-pro",
+    "apiKeyEnv": "GEMINI_API_KEY",
+    "temperature": 0.1,
+    "maxOutputTokens": 2048,
+    "candidateLimit": 3
+  },
+  "audit": {
+    "directory": "audit",
+    "echoToConsole": true
+  }
+}
