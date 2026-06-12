@@ -40,8 +40,9 @@ export async function runScan(
   if (config.research.enabled) {
     await audit.write("research_started", {
       provider: config.research.provider,
-      model: config.research.model,
-      candidateLimit: config.research.candidateLimit
+      models: config.research.models,
+      candidateLimit: config.research.candidateLimit,
+      brainCandidateLimit: config.research.brainCandidateLimit
     });
 
     const assessments = await researchProvider.assessCandidates({

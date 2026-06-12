@@ -1,6 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 
+const ModelRoleSchema = z.object({
+  model: z.string().min(1),
+  temperature: z.number().min(0).max(1),
+  maxOutputTokens: z.number().int().min(256).max(8192)
+});
+
 const ConfigSchema = z.object({
   mode: z.literal("dry_run"),
   mcpServerName: z.string().min(1),
@@ -33,11 +39,13 @@ const ConfigSchema = z.object({
   research: z.object({
     enabled: z.boolean(),
     provider: z.literal("gemini"),
-    model: z.string().min(1),
     apiKeyEnv: z.string().min(1),
-    temperature: z.number().min(0).max(1),
-    maxOutputTokens: z.number().int().min(256).max(8192),
-    candidateLimit: z.number().int().min(1).max(10)
+    candidateLimit: z.number().int().min(1).max(20),
+    brainCandidateLimit: z.number().int().min(1).max(10),
+    models: z.object({
+      worker: ModelRoleSchema,
+      brain: ModelRoleSchema
+    })
   }),
   audit: z.object({
     directory: z.string().min(1),
@@ -57,6 +65,10 @@ export async function loadConfig(path: string): Promise<AppConfig> {
 
   if (parsed.risk.allowOptions) {
     throw new Error("Options are intentionally disabled in v1.");
+  }
+
+  if (parsed.research.brainCandidateLimit > parsed.research.candidateLimit) {
+    throw new Error("research.brainCandidateLimit cannot exceed research.candidateLimit");
   }
 
   return parsed;
