@@ -47,6 +47,12 @@ export type ResearchAssessment = {
   keyRisks: string[];
   catalysts: string[];
   dataQualityNotes: string[];
+  workerVerdict?: "support" | "needs_review" | "reject";
+  workerFlags?: string[];
+  sourceModels?: {
+    worker?: string;
+    brain?: string;
+  };
 };
 
 export type DryRunDecision = CandidateSignal & {

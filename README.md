@@ -4,6 +4,33 @@ Deterministic dry-run trading scanner for Robinhood's Trading MCP, with an optio
 
 By default this project does not call LLM APIs. It is a rules engine that reads configured symbols, evaluates a watchlist pullback strategy, applies hard risk policy, and writes audit logs. When explicitly enabled, Gemini can annotate or veto deterministic candidate drafts for research purposes only. V1 is equities/ETFs only and cannot place real orders.
 
+## Data Stack (Ticks + RAG + Memory)
+
+This project now includes a local persistence stack:
+
+- **TimescaleDB** for high-volume ticks and raw market event payloads.
+- **Qdrant** for vector RAG over news, prospectuses, and narrative chunks.
+- **General memory schema** in Timescale/Postgres for episodic memory and durable facts.
+
+Start and verify:
+
+```bash
+npm run data:up
+npm run data:health
+```
+
+Stop:
+
+```bash
+npm run data:down
+```
+
+Schema and infra files:
+
+- `infra/docker-compose.yml`
+- `infra/db/init/001_init.sql`
+- `src/data/`
+
 ## Quick Start
 
 ```bash
@@ -98,6 +125,9 @@ V1 is intentionally incapable of placing orders. Future execution mode should ad
 ## Commands
 
 ```bash
+npm run data:up
+npm run data:health
+npm run data:down
 npm run scan -- --mock
 npm run scan -- --mock --research --mock-research
 npm run watch -- --mock

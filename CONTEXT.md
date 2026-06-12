@@ -23,6 +23,13 @@ Build an agentic trading tool for Robinhood's Trading MCP where deterministic co
 - Risk policy blocks anything outside v1 scope and only creates dry-run order drafts.
 - Gemini research can be enabled with `--research`; mock research can be tested with `--mock-research`.
 - `.env.example` documents the `GEMINI_API_KEY` variable; `.env` is gitignored for local secrets.
+- Local data stack added:
+  - TimescaleDB service for `market.ticks` and `market.raw_events`.
+  - Qdrant service for vector RAG embeddings/lookup.
+  - Memory schemas/tables (`memory.episodes`, `memory.facts`) in Postgres.
+- TypeScript storage layer added under `src/data/` with stores for timeseries, RAG metadata + embeddings, and memory.
+- Verification: `npm run typecheck`, `npm run build`, and `npm test` all pass after data stack additions.
+- Runtime blocker observed: `npm run data:up` requires a running Docker daemon.
 - Gemini responses are validated as structured JSON and can only support, flag for review, or reject deterministic candidates.
 - Worker assessments are merged deterministically with brain assessments; no AI response can create a candidate or change position sizing.
 - Audit logging writes JSONL records to `audit/events.jsonl`.
@@ -55,4 +62,8 @@ Build an agentic trading tool for Robinhood's Trading MCP where deterministic co
 3. Add tradability checks to dry-run decisions.
 4. Add a lock file and graceful shutdown handling for the daemon loop.
 5. Add external research data inputs for Gemini, such as earnings dates, SEC filings, and news.
-6. Add manual-confirm execution mode only after dry-run output is trusted.
+6. Add ingestion pipelines:
+   - market data ingest -> `market.ticks`
+   - document chunking + embedding -> `rag.documents` / `rag.chunks` / Qdrant
+   - memory write policy for episodes and facts
+7. Add manual-confirm execution mode only after dry-run output is trusted.
